@@ -102,6 +102,14 @@ const NoticeDataItem = styled.li`
     }
 `;
 
+const modifyNumber = (value: number) => {
+    if(value >= 10){
+        return String(value);
+    } else {
+        return "0" + String(value);
+    }
+}
+
 export default function NoticeDetailBox({titleText, noticedata, setSelected}: I_NoticeDetailBox){
     const CloseBtnClicked = () => {
         setSelected("");
@@ -122,11 +130,19 @@ export default function NoticeDetailBox({titleText, noticedata, setSelected}: I_
             <NoticedataList>
                 {
                     noticedata.map((data) => {
+                        const DateObj = new Date(data.date);
+                        const fullYear = DateObj.getFullYear();
+                        const month = modifyNumber(DateObj.getMonth() + 1);
+                        const dates = modifyNumber(DateObj.getDate());
+
+                        const hours = modifyNumber(DateObj.getHours());
+                        const minutes = modifyNumber(DateObj.getMinutes());
+
                         return (
                             <NoticeDataItem key={data.notice_id}>
                                 <a href={data.url} target="_blank">
                                     <label>{data.title}</label>
-                                    <span>작성일 {data.date.split("T")[0]} {data.date.split("T")[1]}</span>
+                                    <span>작성일 {`${fullYear}.${month}.${dates} ${hours}:${minutes}`}</span>
                                 </a>
                             </NoticeDataItem>
                         );

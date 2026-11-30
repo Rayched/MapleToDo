@@ -22,7 +22,6 @@ const NoticeItemContainer = styled.div`
     width: 95dvw;
     max-width: 735px;
     height: 40svh;
-    max-height: 285px;
     margin: 10px 0px;
     display: flex;
     flex-direction: column;
@@ -72,13 +71,13 @@ const NoticeDataList = styled.div`
 
 const NoticeDataItem = styled.a`
     width: 90%;
-    height: 16%;
+    height: 20%;
     margin: 5px 0px;
     padding-top: 3px;
     padding-bottom: 3px;
     padding-left: 5px;
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
@@ -95,7 +94,18 @@ const NoticeDataItem = styled.a`
     &:hover {
         scale: 1.01;
     };
+    :nth-child(2){
+        margin-top: 2px;
+    }
 `;
+
+const modifyNumber = (value: number) => {
+    if(value >= 10){
+        return String(value);
+    } else {
+        return "0" + String(value);
+    }
+}
 
 export default function NoticeItem({noticebox_id, noticeData, titleText, setNowSelected}: I_NoticeItemProps){
     const MoreBtnClicked = () => {
@@ -120,9 +130,18 @@ export default function NoticeItem({noticebox_id, noticeData, titleText, setNowS
                             return null;
                         }
 
+                        const DateObj = new Date(data.date);
+                        const fullYear = DateObj.getFullYear();
+                        const month = modifyNumber(DateObj.getMonth() + 1);
+                        const dates = modifyNumber(DateObj.getDate());
+
+                        const hours = modifyNumber(DateObj.getHours());
+                        const minutes = modifyNumber(DateObj.getMinutes());
+
                         return (
                             <NoticeDataItem key={data.notice_id} href={data.url} target="_blank">
-                                {data.title}
+                                <label>{data.title}</label>
+                                <label>{`(${fullYear}.${month}.${dates} ${hours}:${minutes})`}</label>
                             </NoticeDataItem>
                         );
                     })
