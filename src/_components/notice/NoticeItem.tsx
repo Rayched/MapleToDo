@@ -63,7 +63,8 @@ const MoreNoticeBtn = styled.button`
 //공지 데이터 출력하는 box
 const NoticeDataList = styled.div`
     width: 100%;
-    height: 82%;
+    flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -80,6 +81,7 @@ const NoticeDataItem = styled.a`
     flex-direction: row;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
     color: var(--text-color);
     background-color: var(--item-color);
     text-decoration: none;
@@ -88,6 +90,7 @@ const NoticeDataItem = styled.a`
     font-size: clamp(13px, 1vw, 15px);
     font-weight: 550;
     text-align: center;
+    box-sizing: border-box;
 
     &:hover {
         scale: 1.01;

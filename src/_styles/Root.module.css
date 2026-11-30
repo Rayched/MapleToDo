@@ -168,6 +168,7 @@
         font-weight: 600;
         font-size: clamp(18px, 2vw, 20px);
         text-decoration: none;
+        border: 2px solid var(--itembox-color);
         border-radius: 5px;
 
         &:hover {

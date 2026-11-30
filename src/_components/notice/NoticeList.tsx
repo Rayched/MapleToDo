@@ -36,28 +36,6 @@ const NoticeDetailWrapper = styled.div`
     background-color: rgba(0, 0, 0, 0.8);
 `;
 
-const NoticeDetailContainer = styled.div`
-    width: 75dvw;
-    max-width: 700px;
-    height: 90dvh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    color: var(--text-color);
-    background-color: var(--itembox-color);
-    border-radius: 10px;
-
-    .titlebox {
-        width: 100%;
-        height: 8dvh;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: center;
-        position: relative;
-    }
-`;
-
 export default function NoticeList({noticeData, updateData, eventData}: I_NoticeListProps){
     const [NowSelected, setNowSelected] = useState("");
 
